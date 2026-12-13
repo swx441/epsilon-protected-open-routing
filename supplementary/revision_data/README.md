@@ -2,7 +2,7 @@
 
 This directory contains the revision-only scripts and result records. The solver and experiment Python source snapshot is under `reproduction_code/` and corresponds to tag `manuscript-20261022`, commit `1220bfeab6984168a33a3a88bdc571502ec99b04`. Its README is updated for current table numbers; the documents under `reproduction_code/supplementary/` retain submitted-era content and are explicitly marked historical. The current supplement is `../S1_merged.tex` and its compiled PDF. The scripts under `code/` are the revision analysis scripts; their path setup has been made relative to this directory so the package can be moved as a unit.
 
-The code snapshot is frozen by `revision_code_manifest.json`, which records SHA256 hashes of the original solver Python files, revision Python scripts, and dependency lock. The manifest describes the source snapshot as it was prepared locally; Git history identifies the version in this repository. Documentation was updated for the revision while the original solver Python files were retained.
+The code snapshot is frozen by `revision_code_manifest.json`, which records SHA256 hashes of the original solver Python files, revision Python scripts, and dependency lock. The manifest describes the source snapshot as it was prepared locally; The public revision snapshot is GitHub tag revision-20261213, commit ef02db731614fc62994d45e387a0703b6d6f284f, at https://github.com/swx441/epsilon-protected-open-routing/tree/revision-20261213. Documentation was updated for the revision while the original solver Python files were retained.
 
 ## Recorded results
 

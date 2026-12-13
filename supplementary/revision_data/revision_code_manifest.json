@@ -3,7 +3,10 @@
   "original_release_tag": "manuscript-20261022",
   "original_release_commit": "1220bfeab6984168a33a3a88bdc571502ec99b04",
   "scope": "Top-level original solver Python files, revision Python scripts, and original dependency lock; paths relative to this directory.",
-  "publication_status": "Local snapshot only; no new remote tag has been created.",
+  "publication_status": "Published as GitHub tag revision-20261213.",
+  "revision_release_tag": "revision-20261213",
+  "revision_release_commit": "ef02db731614fc62994d45e387a0703b6d6f284f",
+  "revision_release_url": "https://github.com/swx441/epsilon-protected-open-routing/tree/revision-20261213",
   "bundle_sha256": "333e72af3a3f45c571b3318f2f77d82e9c34e88d58aa986d2135c3625a1ba8ef",
   "files_sha256": {
     "code/archive_experiment.py": "6071b54c7b1f5ddd3276d3bb33723de0523f6e23996c934669108fc918e9642f",
