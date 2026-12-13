@@ -2,7 +2,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{fontspec}
 \usepackage{longtable,booktabs,array,enumitem}
-\usepackage{xurl}
+\usepackage{xurl,needspace}
 \makeatletter
 \Urlmuskip=0mu plus 2mu
 \makeatother
@@ -14,28 +14,28 @@
 \renewcommand{\thesection}{S1.\arabic{section}}
 \renewcommand{\thesubsection}{S1.\arabic{section}.\arabic{subsection}}
 \begin{document}
-\title{Supplementary Material S1.\\ Computing Environment, Reproduction Record, and Median Tables}
+\title{Supplementary Material S1.\\ Computing Environment, Reproduction Record, and Additional Results}
 \author{}
 \date{}
 \maketitle
 \vspace{-3em}
 
-This file accompanies the manuscript ``A Large Neighborhood Search for the Open Vehicle Routing Problem with Urgency-Weighted Service Latency and Tolerance-Constrained Route Selection by Tardiness and Distance''. It records the software versions, seeds, budgets, and host configuration of the formal comparison, and it reports the medians and interquartile ranges that the manuscript summarizes in Section~6.2.
+This file accompanies the manuscript ``A Large Neighborhood Search for the Open Vehicle Routing Problem with Urgency-Weighted Service Latency and Tolerance-Constrained Route Selection by Tardiness and Distance''. It records the software versions, seeds, budgets, and host configuration of the formal comparisons and revision analyses, and reports the corresponding additional results. All experiments reported in the revised manuscript used the same cloud host and Python 3.8.0 environment.
 
 \section{Interpreter and Solvers}
 
-The tables in the manuscript come from the dependency lock \texttt{requirements.txt}. The versions below are reported only when confirmed by a record, and the stages are not given one shared Python version.
+The tables in the manuscript come from the dependency lock \texttt{requirements.txt}. The formal comparisons and revision analyses used Python~3.8.0.
 
-The road-network preprocessing is the one stage tied to a recorded interpreter. The virtual environment that holds OSMnx~1.9.4, and that built the driving networks used for the distances in Section~6.7, uses Python~3.8.0, as recorded in its \texttt{pyvenv.cfg}. That environment does not contain OR-Tools, PyVRP, or ALNS, so it did not run the comparisons.
+The road-network preprocessing and the routing experiments used Python~3.8.0. The OSMnx~1.9.4 virtual environment used to build the driving networks for Section~6.7 is recorded in its \texttt{pyvenv.cfg}. The routing solvers ran in the experiment environment described below.
 
-The interpreter that holds the pinned packages of the lock file, and that produced the Amazon rerun in Section~6.7 and the controlled comparisons, is not identified by the console record of those runs. The record gives the package versions and not the Python minor version, so none is stated here. The compiled bytecode left in the repository was produced by more than one Python version and is not used to assign a version to a run.
+The formal comparisons, corrected Amazon replay, and revision analyses reported here used Python~3.8.0. The compiled bytecode in the repository was produced by more than one Python version and is not used to assign a version to an experiment.
 
 \begin{center}
 \begin{tabular}{ll}
 \toprule
 Component & Formal comparison, \texttt{requirements.txt} \\
 \midrule
-Python & Not recorded in the run logs \\
+Python & 3.8.0 \\
 NumPy & 1.24.4 \\
 SciPy & 1.10.1 \\
 OR-Tools & 9.10.4067 \\
@@ -47,11 +47,11 @@ ALNS & 6.0.0 \\
 
 PyVRP is listed only as a version record. Section~5.2 of the manuscript explains why the urgency-ignoring hard time-window PyVRP-HGS is not included in Tables~9 and~10.
 
-The implementation languages differ. The vehicle-routing search kernel of OR-Tools~9.10.4067 is C++. The method of this paper, Weighted MLP-ILS, RLS, Priority-Greedy, and native ALNS run in Python; the ALNS package provides only a Python interface. Section~5.4 of the manuscript therefore treats the budget as the search time inside one process, not as an equal number of iterations per second.
+The implementation languages differ. The vehicle-routing search kernel of OR-Tools~9.10.4067 is C++. The method of this paper, Weighted MLP-ILS (minimum latency problem--iterated local search), RLS (random local search), Priority-Greedy, and native ALNS run in Python; the ALNS package provides only a Python interface. Section~5.4 of the manuscript therefore treats the budget as the search time inside one process, not as an equal number of iterations per second.
 
 \section{Host Configuration}
 
-The tables were computed on one cloud host. The table below records only what the host console reports. The console does not give the physical CPU model, and this file does not supply one.
+All experiments reported in the revised manuscript were run on one cloud host. The table records its configuration; the physical central processing unit (CPU) model was not recorded.
 
 \begin{center}
 \begin{tabular}{lp{10.5cm}}
@@ -69,7 +69,7 @@ Image & Development environment, PyTorch~2.5.1, CUDA~12.4.1 (image label V2.5.1,
 \end{tabular}
 \end{center}
 
-The search timing of the formal comparison is CPU wall-clock time and does not use the GPU. The PyTorch and CUDA in the image are not used in the solve in Section~5 and do not change the values in Table~9.
+Search timing is measured as CPU wall-clock time; the L40S GPU was not used to accelerate the routing solvers. For JWL-ALNS, initialization and initial-archive construction precede the search loop. The ALNS~6.0.0 runtime criterion starts at the first stopping check and is checked between complete iterations. Protected-band selection follows termination. The experiment runner measures the whole solver call, so recorded runtime includes initialization, any iteration overrun, and final selection in addition to the nominal search budget. The PyTorch and CUDA in the image are not used in the solve in Section~5 and do not change the values in Table~9.
 
 \section{Random Seeds and Budgets}
 
@@ -89,42 +89,206 @@ Amazon replay & 100 routes, five seeds each, 500 paired records; 30~s \\
 \end{tabular}
 \end{center}
 
-The formal protection tolerance is 0.05. It was chosen once on the development set, and the independent seeds are used only to confirm the direction of the effect. Timing starts when the search starts. Failed and timed-out records keep their original status.
+The formal protection tolerance is 0.05. It was chosen once on the development set, and the independent seeds are used only to confirm the direction of the effect. The search stopping criterion and the recorded timing of the whole solver call are distinguished in S1.2. Failed and timed-out records keep their original status.
 
 \section{Source of the Tables in the Manuscript}
 
-The tables are not the output of one run, except Section~6.7 and Table~15, whose source is given below. In Tables~9 and~10 and in Supplementary Tables~S2, S3, and~S4, the JWL-ALNS row, the three same-objective heuristics, and OR-Tools, native ALNS, and Nearest-Neighbor come from three separate runs, using the same evaluator, the same scenario definitions, and the same wall-clock budget. The tolerance scan, the exact reference, and the attribution were rerun after the tolerance was changed to 0.05. The search archives of the curvature, the weights, and the scale experiment were saved at tolerance 0.06; the values in Supplementary Tables~S6 and~S7, Table~13, Section~6.6, and Table~A1 were re-selected from those archives at $\varepsilon=0.05$, without rerunning the search. The permutation experiment saved no archive and was rerun at $\varepsilon=0.05$. The table below identifies the source; it does not change the values in the manuscript. Paths are relative to the repository root.
+The formal controlled tables draw from several runs. Table numbers below refer to the current clean manuscript; historical filenames retain their original numbering. Controlled records under \path{records/} are relative to \path{revision_data/reproduction_code/}. Revision-only folders are relative to \path{revision_data/}. The formal results combine three runs: JWL-ALNS, the three urgency-aware comparators, and the two travel-time baselines plus Nearest-Neighbor. The same evaluator, scenario definitions, and seeds are used, with a common nominal wall-clock budget for stochastic searches. Deterministic constructions are evaluated directly. The tolerance scan and exact-reference comparison were rerun after fixing the formal tolerance at 0.05. The attribution comparison uses a separate travel-time search and the saved formal JWL-guided outputs. The search archives of the curvature, the weights, and the scale experiment were saved at tolerance 0.06; the values in Supplementary Tables~S6 and~S7, Table~13, Section~6.6, and Table~A1 were re-selected from those archives at $\varepsilon=0.05$, without rerunning the search. The permutation experiment saved no archive and was rerun at $\varepsilon=0.05$. The table below identifies the source; it does not change the values in the manuscript. The path bases are as defined at the start of this section.
 
 {\small
 \begin{description}[style=nextline,leftmargin=1.5em,itemsep=0.55em]
-\item[Table~9 and Supplementary Table~S2, the JWL-ALNS row; Table~10 and Supplementary Tables~S3 and~S4, the JWL-ALNS row of each scenario; Table~11, the two JWL-guided rows.] \path{records/table09_12_jwl_alns.csv}, the rows at $\varepsilon=0.05$. 20 seeds in each of three scenarios, 5~s.
+\item[Tables~9 and~10 and Supplementary Tables~S2--S4, the JWL-ALNS row; Table~11, the two JWL-guided rows.] \path{records/table09_12_jwl_alns.csv}, the rows at $\varepsilon=0.05$. 20 seeds in each of three scenarios, 5~s.
 \item[Tables~9 and~10 and Supplementary Tables~S2, S3, and~S4, the rows for Priority-Greedy, Weighted MLP-ILS, and RLS.] \path{records/table09_12_same_objective.csv}. The same scenarios and seeds as the main experiment, 5~s.
-\item[Tables~9 and~10 and Supplementary Tables~S2, S3, and~S4, the rows for OR-Tools, native ALNS, and Nearest-Neighbor.] \path{records/table09_12_travel_time.csv}. The same scenarios and seeds as the main experiment, 5~s.
+\item[Table~9 and Supplementary Table~S2, OR-Tools, native ALNS, and Nearest-Neighbor. Supplementary Tables~S3 and~S4 use OR-Tools and native ALNS only from this file.] \path{records/table09_12_travel_time.csv}. The same scenarios and seeds as the main experiment, 5~s.
 \item[Table~7.] \path{records/table07_tolerance_development.csv}. Development seeds 20--39.
 \item[Table~8.] \path{records/table08_tolerance_confirmation.csv}, the rows at $\varepsilon=0.05$. Confirmation seeds 60--79.
-\item[Supplementary Table~S5.] \path{records/table09_12_jwl_alns.csv}, \path{records/table09_12_same_objective.csv}, and \path{records/table09_12_travel_time.csv}. The paired comparisons of tardiness and distance on the same 60 instances as Table~12, 5~s.
+\item[Table~12 and Supplementary Table~S5.] \path{records/table09_12_jwl_alns.csv}, \path{records/table09_12_same_objective.csv}, and \path{records/table09_12_travel_time.csv}. Paired comparisons of $J_{\mathrm{WL}}$ (Table~12) and of scaled tardiness and distance (S5) on the same 60 instances as Table~9, 5~s.
 \item[Supplementary Table~S6.] \path{records/table17_curvature.csv}, re-selected at $\varepsilon=0.05$ from \path{records/table17_curvature_archive.csv}. Four curvatures, five seeds in each of three scenarios per curvature, 5~s.
 \item[The permutation in Section~6.5.] \path{records/section65_permutation.csv}. 60 controlled instances, 5~s, $\varepsilon=0.05$.
 \item[Table~13 and Supplementary Table~S7.] \path{records/table18_weights.csv}, re-selected at $\varepsilon=0.05$ from \path{records/table18_weights_archive.csv}. Four weight settings, 60 instances each, 5~s.
 \item[Table~14.] \path{records/table19_exact.csv}. 8, 12, and 16 nodes, 270 instances; the exact dynamic program has no time limit and the heuristic budget is 0.20~s.
-\item[Table~11, the two travel-time rows.] \path{records/table14_travel_time_search.csv}. 60 controlled instances, 5~s.
+\item[Table~11, four-cell search/output attribution.] The JWL-guided cells use \path{records/table09_12_jwl_alns.csv}; the travel-time-guided cells use \path{records/table14_travel_time_search.csv}. Both searches use the same 60 controlled instances and 5~s budget; the protected outputs are selected at $\varepsilon=0.05$.
 \item[Section~6.6 and Table~A1.] \path{records/section66_tableA1_scale.csv}, re-selected at $\varepsilon=0.05$ from \path{records/section66_tableA1_scale_archive.csv}. Four sizes, five seeds in each of three scenarios, 1, 5, 10, and 30~s.
-\item[Section~6.7 and Table~15.] \path{records/section67_table20/jwl_alns_shard0.csv} to \path{jwl_alns_shard5.csv}, with the accepted archive in \path{jwl_alns_archive.csv}. 100 routes, five seeds each, 30~s, $\varepsilon=0.05$.
+\item[Original Section~6.7 search archive.] \path{records/section67_table20/jwl_alns_shard0.csv} to \path{jwl_alns_shard5.csv}, with the original accepted archive in \path{jwl_alns_archive.csv}. These are retained for provenance but are not used for the corrected Amazon numbers in revised Section 6.7 and Table~15.
 \end{description}}
 
-The methods other than JWL-ALNS in Section~6.7 come from \path{records/section67_other_methods/shard0.csv} to \path{shard5.csv}. They do not use the protection tolerance, so they were not rerun. JWL-ALNS and its priority-only output were rerun at $\varepsilon=0.05$ and selected by Equations~(18) and~(19) directly. The accepted nondominated archive of each search is saved, and no record was replaced by a fallback.
+The original Section~6.7 comparison methods are in \path{records/section67_other_methods/shard0.csv} to \path{shard5.csv}. The corrected replay reads five methods' historical stop sequences from these files and rescores them after stop-ID alignment. It discards the original scores and reruns four other comparison methods that use road distance in search or ordering. Each corrected JWL-ALNS search yields both priority-only and protected outputs, using $\varepsilon=0.05$ for the latter, and retains its accepted archive in all 500 runs. No failed record was replaced by a fallback.
 
-Distance is the shortest path on the OpenStreetMap driving network, downloaded through OSMnx~1.9.4 from the Overpass API and saved as one graph per metropolitan area: Boston (134,887 nodes), Seattle (121,766), Los Angeles (315,749), Austin (15,941), and Chicago (160,888). The download date is not in the build log, so it cannot be stated. Each stop was snapped to the nearest network node. Across the 100 routes the median snap distance is 47~m, the 90th percentile is 63~m, and the maximum is 156~m. For node pairs left unconnected by the driving network, the distance was filled with the great-circle distance multiplied by 1.4. This fills 635 of the 466,008 off-diagonal pairs, on five routes: \path{RouteID_c28cddb1} (52 pairs), \path{RouteID_f31379fd} (79), \path{RouteID_fcddcd15} (76), \path{RouteID_5fba6b43} (148), and \path{RouteID_7830df77} (280). Travel time stays the published matrix. Section~6.7 reports the distance result again with these five routes removed.
+The corrected replay uses the five saved OSM road graphs originally obtained through OSMnx~1.9.4. Both axes of the official travel-time matrix and the constructed road-distance matrix use the same ordered stop IDs. We checked coverage, matrix size, and the historical sequence, then recomputed route metrics from the aligned inputs. Across 6,792 locations, median, 90th-percentile, and maximum snap distances were 44.46, 97.89, and 331.98~m. Of the 466,008 directed off-diagonal pairs, 635 pairs on five routes had no path and were filled using 1.4 times great-circle distance. The sensitivity check excludes those five routes.
 
-\path{records/table08_tolerance_confirmation.csv} provides the records for Table~8. An older confirmation file at tolerance 0.06 does not correspond to that table. An earlier Amazon file that uses a different set of routes does not correspond to Table~15.
+\path{records/table08_tolerance_confirmation.csv} provides the records for Table~8. An older confirmation file at tolerance 0.06 does not correspond to that table. Earlier Amazon outputs with misaligned stop matrices do not correspond to revised Section~6.7, Figure~7, or the Amazon size-stratified table.
+
+\section{Revision-Only Checks and Corrected Amazon Replay}
+
+The formal controlled search results underlying Tables~9--14 were retained for this revision. Table~15 and Figure~7 use the corrected Amazon replay described below. The additional analyses below use separate scripts and outputs and are reported as focused checks addressing reviewer questions. None of these checks changes the original experimental records.
+
+\subsection{Randomized High-Urgency Placement}
+
+The same six high-urgency component vectors were assigned to either the leading grid indices or six randomly selected service nodes. The grid, windows, and service durations were fixed within each of the 20 seed pairs. At $\varepsilon=0.05$, the protected output differed from priority-only on 1/20 instances in each placement group. The fixed and random groups had respectively 0/120 and 7/120 (5.83\%) high-urgency deadline misses. Their mean high-urgency service-start times were 629.26 and 824.75 generated time units, and their mean $J_{\mathrm{WL}}$ values were 0.027251 and 0.036221. Paired differences were calculated as randomized minus fixed placement. We resampled the 20 matched seeds as clusters for 20,000 percentile-bootstrap replicates (seed 20261208) and used exact two-sided paired sign-flip tests, with Holm adjustment over four metrics. Random placement increased protected-output $J_{\mathrm{WL}}$ by 0.008970 (95\% CI 0.006784 to 0.011153; adjusted $p=1.53\times10^{-5}$), urgent-stop miss rate by 5.83 percentage points (95\% CI 2.50 to 9.17; adjusted $p=0.03125$), mean tardiness per urgent stop by 11.31 generated time units (95\% CI 2.76 to 22.06; adjusted $p=0.03125$), and mean urgent-stop service-start time by 195.49 generated time units (95\% CI 138.18 to 256.75; adjusted $p=1.72\times10^{-5}$). This paired check indicates location sensitivity for these generated grids; it is not a universal effect estimate. The paired records and summary are in \path{revision_data/randomized_placement/paired_placement_results.csv} and \path{revision_data/randomized_placement/paired_placement_paired_summary.json}.
+
+\Needspace{18\baselineskip}
+\subsection*{Supplementary Table S8. Urgency-group outcomes in the formal 24-node comparison}
+\textbf{(a) Highest-urgency group: six stops per instance.}
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Output or method & Misses / 360 & Miss rate (\%) & Mean tardiness per stop\\
+\midrule
+JWL-ALNS protected output & 164 & 45.56 & 370.36\\
+JWL-ALNS priority-only & 159 & 44.17 & 323.26\\
+Priority-Greedy & 157 & 43.61 & 331.42\\
+Weighted MLP-ILS & 157 & 43.61 & 377.17\\
+RLS & 166 & 46.11 & 468.65\\
+OR-Tools & 235 & 65.28 & 802.41\\
+Native ALNS & 244 & 67.78 & 915.11\\
+Nearest-Neighbor & 246 & 68.33 & 951.58\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize The group is the highest-urgency quartile, operationalized as six of 23 service stops in each instance (the ceiling of 25\%); ties are broken by stop index and the same six stops are used for every method. Each stop contributes one observation, including zero tardiness for an on-time stop. Tardiness and service times use raw generated time units. Intervals use 20,000 bootstrap resamples of the 20 seed clusters across all three scenarios (seed 20261205). For the urgent group, paired Monte Carlo sign-flip tests use 100,000 draws, with Holm adjustment across 14 tests (seven comparators and two outcomes). The paired protected-minus-priority-only difference in mean tardiness was 47.09 (95\% seed-cluster bootstrap interval 19.80 to 80.19; Holm-adjusted $p=0.0166$). The miss-rate difference was 1.39 percentage points (95\% interval $-0.28$ to 3.33; Holm-adjusted $p=1.0$).}
+
+
+\textbf{(b) Remaining group: 17 stops per instance.}
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Output or method & Misses / 1020 & Miss rate (\%) & Mean tardiness per stop\\
+\midrule
+JWL-ALNS protected output & 799 & 78.33 & 1128.21\\
+JWL-ALNS priority-only & 813 & 79.71 & 1183.02\\
+Priority-Greedy & 897 & 87.94 & 1745.86\\
+Weighted MLP-ILS & 846 & 82.94 & 1529.63\\
+RLS & 828 & 81.18 & 1476.40\\
+OR-Tools & 665 & 65.20 & 774.09\\
+Native ALNS & 657 & 64.41 & 790.81\\
+Nearest-Neighbor & 643 & 63.04 & 832.04\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize Panel (b) uses the complementary 17 service stops, held fixed across methods. The protected-minus-priority-only paired differences were $-1.37$ percentage points for miss rate (95\% seed-cluster bootstrap interval $-2.45$ to $-0.49$) and $-54.81$ for per-stop mean tardiness (95\% interval $-76.95$ to $-35.28$), in raw generated time units. These are descriptive paired estimates; no adjusted $p$-values were calculated for the remaining-group outcomes. Both panels include zero tardiness for on-time stops. The route-level total tardiness reporting scale divides the raw route sum by 60; per-stop values in this table are not divided by 60. Sources: \path{revision_data/urgent_group/urgent_summary.csv} and \path{urgent_paired_differences.csv} in the same directory.}
+
+\subsection{New-Seed Urgency-Weight Check}
+
+Four weight settings were rerun on independent seeds 20--39, three scenarios, and 5~s per search, for 240 searches. Archives saved at 0.06 were consistently reselected at $\varepsilon=0.05$. Across the four settings, the protected output increased mean $J_{\mathrm{WL}}$ by 0.59--1.14\% relative to priority-only and reduced mean tardiness by 254--513 generated time units, distance by 28.10--51.98 generated distance units, and travel time by 33.34--58.26 generated time units. The new-seed results support the direction of the protected-band trade-off for the tested weights; they do not identify an optimal weight vector. In the formal 24-node design, min--max normalization yielded zero weights for 17 of 23 service stops in each concentrated-urgency instance, while the routine and tight-window scenarios had no zero-weight stops. This is a property of those scenario inputs, not a general validation of zero weights. Detailed paired means and archive provenance are included in \path{revision_data/weight_sensitivity/}.
+
+\subsection{Archive and Scalar-Acceptance Diagnostics}
+
+We replayed the same candidate stream under four archive rules on 60 local 24-node runs with a 5~s search budget, $\varepsilon=0.05$, and capacity 24. All combinations gave the same selections whether the band used each archive's own minimum or the submitted-rule archive minimum. Among 60,559 events, including repeated routes, 50,020 were accepted and 10,539 rejected. The scalar and strict lexicographic acceptances disagreed once: the candidate had tied latency, lower tardiness, and higher distance. The event audit compares decisions at the original incumbent. Switching acceptance during search could also change subsequent candidates.
+
+\subsection*{Supplementary Table S9. Archive policies on identical candidate streams}
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Archive input and dominance & Changed & $J_{\mathrm{WL}}$ & Tardiness & Distance & Travel time\\
+\midrule
+Accepted, three metrics & 0/60 & 0.061428 & 21409.47 & 2868.18 & 3255.50\\
+Accepted, four metrics & 0/60 & 0.061428 & 21409.47 & 2868.18 & 3255.50\\
+All complete, three metrics & 20/60 & 0.061680 & 21277.16 & 2861.60 & 3248.68\\
+All complete, four metrics & 20/60 & 0.061680 & 21277.16 & 2861.60 & 3248.68\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mean times are in the raw units of the generator. The 20 altered outputs had all been rejected by the incumbent rule, and each reduced total tardiness. In aggregate they increased mean $J_{\mathrm{WL}}$ by 0.410\% and decreased tardiness, distance, and travel time by 0.618\%, 0.230\%, and 0.209\%, respectively. Across all 60 runs, the high-urgency miss rate increased from 45.56\% to 46.39\%, and mean tardiness per high-urgency stop increased from 370.04 to 382.60. No archive reached the capacity; the maximum final size was 11. Event and route records are under \path{revision_data/archive_diagnostics/}.
+
+\subsection{Corrected Amazon Replay and Cap Reselection}
+
+The revised Amazon matrices align stop IDs before distance construction. The corrected JWL-ALNS run has 100 routes, five seeds per route, a 30~s budget, and $\varepsilon=0.05$; all 500 outputs and archives passed the run-completeness check, with 2,944 archived candidates. After averaging the five seeds within each route, proxy $J_{\mathrm{WL}}$ was lower than for the historical sequence on all 100 routes. Relative to the historical visit orders, the selected routes had 40.42\% lower mean proxy latency, 17.28\% greater mean road distance, and 20.91\% greater mean travel time. These percentages use ratios of overall means. Figure~7(b) instead averages the individual route percentage changes. Excluding the five routes containing imputed road-distance pairs, the distance increase remained 16.90\%. The full comparison contains 11 methods and 5,500 valid route-seed records. Each corrected JWL-ALNS search supplies both priority-only and protected outputs. Four comparison methods using road distance during search or ordering were rerun, and five other methods were rescored on their original stop sequences with corrected alignment.
+
+Among the 500 default JWL-ALNS outputs, 57 met all three frozen operating caps, 441 exceeded the travel-time cap, 252 exceeded the distance cap, and none exceeded the tardiness cap. The distance and travel-time exceedance counts overlap. Of the 100 distinct historical visit orders, 86 met the same three caps. Applying the travel-time cap within the 5\% protected band found eligible candidates in 73 runs, rescued 14 default outputs, and left 427 runs with an empty eligible set. Over only those 73 nonempty runs, the cap-selected route changed mean $J_{\mathrm{WL}}$ by $-9.09\times10^{-5}$, tardiness by 0 minutes, distance by $+82.54$~m, and travel time by $-29.97$~s relative to the default output. Applying all three operating caps found candidates in 70 runs, rescued 13 outputs, and left 430 empty sets; over those 70 nonempty runs, the corresponding changes were $-8.90\times10^{-5}$, 0 minutes, $+79.13$~m, and $-29.05$~s. These conditional mean differences do not include empty-set runs. The cap-selected candidate minimizes tardiness, then distance, then travel time, with $J_{\mathrm{WL}}$ as a final tie-break, among archive routes satisfying the band and caps. Without the 5\% band restriction, a travel-time-cap-compliant candidate was present in all 500 saved archives. The cap rule is therefore a separate operational selection policy, not a result guaranteed by the protected-band rule. Result records and verification markers are under \path{revision_data/amazon_corrected_rerun/}.
+
+\subsection{Reproduction Map}
+
+\begin{center}
+\small
+\begin{tabular}{p{4.3cm}p{4.8cm}p{4.8cm}}
+\toprule
+\textbf{Revised result} & \textbf{Script and input} & \textbf{Saved output}\\
+\midrule
+Random urgency placement & Placement runner and \path{code/summarize_placement_pairs.py}; seeds 0--19; 20,000 paired bootstrap resamples, seed 20261208 & \path{revision_data/randomized_placement/paired_placement_results.csv}; \path{revision_data/randomized_placement/paired_placement_paired_summary.json}\\
+New-seed weight sensitivity & \path{code/run_weight_sensitivity.py} and $\varepsilon=0.05$ reselection; seeds 20--39 & \path{revision_data/weight_sensitivity/}\\
+Archive and scalar diagnostics & Event audit and archive replay & \path{revision_data/archive_diagnostics/}\\
+\shortstack[l]{Corrected Amazon\\comparison} & Alignment-aware replay and summary; licensed input required & \path{revision_data/amazon_corrected_rerun/}\\
+Figure~7 & Plot script using corrected route means & \path{figures/fig7_amazon.pdf}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Supplementary Table S10. Randomized placement and independent-seed weight checks}
+\begin{center}
+\small
+\begin{tabular}{p{4.4cm}rrrr}
+\toprule
+Placement group & $J_{\mathrm{WL}}$ & Urgent misses & Mean urgent tardiness & Mean service start\\
+\midrule
+Fixed locations & 0.027251 & 0/120 & 0.00 & 629.26\\
+Random locations & 0.036221 & 7/120 & 11.31 & 824.75\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize The placement results are paired on the same 20 grids and use the same six urgency-component vectors in each pair. Random-minus-fixed paired differences (95\% seed-cluster bootstrap CI; Holm-adjusted paired sign-flip $p$ over four metrics) were: $J_{\mathrm{WL}}$, +0.008970 (0.006784, 0.011153; $p=1.53\times10^{-5}$); urgent-stop miss rate, +5.83 percentage points (2.50, 9.17; $p=0.03125$); mean tardiness per urgent stop, +11.31 generated time units (2.76, 22.06; $p=0.03125$); mean service-start time, +195.49 generated time units (138.18, 256.75; $p=1.72\times10^{-5}$). On-time stops contribute zero to mean tardiness. Protected selection changed 1 of 20 outputs in each layout relative to priority-only selection from its corresponding archive.}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Weight setting & $\Delta J_{\mathrm{WL}}$ (\%) & $\Delta$ tardiness & $\Delta$ distance & $\Delta$ travel time\\
+\midrule
+$(0,1,0)$ & +0.59 & $-512.91$ & $-36.65$ & $-41.54$\\
+$(0.20,0.20,0.60)$ & +1.10 & $-418.45$ & $-50.32$ & $-58.26$\\
+$(0.20,0.60,0.20)$ & +0.61 & $-253.98$ & $-28.10$ & $-33.34$\\
+$(1/3,1/3,1/3)$ & +1.14 & $-330.60$ & $-51.98$ & $-57.54$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize The four weight rows use independent seeds 20--39, 60 instances per setting, and compare protected with priority-only output from the same saved archive. $\Delta J_{\mathrm{WL}}$ is the relative change in the ratio of means; the other columns are absolute changes in raw generated units.}
+
+\subsection*{Supplementary Table S11. Corrected Amazon replay and operating-cap outcomes}
+\begin{center}
+\small
+\begin{tabular}{p{5.0cm}rrr}
+\toprule
+Method or selection rule & Mean $J_{\mathrm{WL}}$ & Mean distance & Mean travel time\\
+\midrule
+JWL-ALNS protected & 0.050535 & 37838.71 & 6299.21\\
+JWL-ALNS priority-only & 0.050060 & 38579.15 & 6324.66\\
+Historical route & 0.084815 & 32264.82 & 5209.95\\
+Priority-Greedy & 0.068321 & 35061.31 & 5580.62\\
+Weighted MLP-ILS & 0.058034 & 53953.83 & 10179.02\\
+RLS & 0.058915 & 55193.04 & 10424.09\\
+OR-Tools Open-SVRPTW & 0.084166 & 30481.64 & 4330.12\\
+Native ALNS & 0.084379 & 30823.09 & 4389.86\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize The method means summarize five seeds on each of 100 routes. Priority-Greedy is stored under the historical implementation label ``Priority-distance greedy heuristic'' in the CSV files; both names refer to the same urgency-to-travel-time construction. Distance is in meters and travel time is in seconds; $J_{\mathrm{WL}}$ is the slack-based proxy. Operating-cap eligibility is evaluated separately from the historical route comparison. This compact table shows principal methods; all 11 methods and 5,500 route-seed records are supplied in \path{revision_data/amazon_corrected_rerun/}.}
+
+\begin{center}
+\small
+\begin{tabular}{p{7.5cm}p{7.0cm}}
+\toprule
+Selection rule & Eligible outputs / runs\\
+\midrule
+Travel-time cap within 5\% band & 73/500; 14 default outputs rescued; 427 empty sets\\
+All three caps within 5\% band & 70/500; 13 default outputs rescued; 430 empty sets\\
+All three caps without band & 464/500 archives contain an eligible candidate; 36 contain none\\
+Travel-time cap without band & 500/500 saved archives contain an eligible candidate\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize The distance and travel-time exceedance counts overlap. Of the 430 empty intersections for all three caps within the band, 394 archives contain cap-compliant candidates only outside the band, and 36 contain none. An empty intersection means no archived route meets both filters; it does not establish that no feasible route exists outside the saved archive. These counts do not quantify the primary-objective loss required outside the band.}
+
+\noindent{\footnotesize Conditional mean changes versus the default output, computed only over nonempty eligible sets: travel-time cap within the 5\% band ($n=73$), $\Delta J_{\mathrm{WL}}=-9.09\times10^{-5}$, $\Delta$ tardiness $=0$~min, $\Delta$ distance $=+82.54$~m, and $\Delta$ travel time $=-29.97$~s; all three caps within the band ($n=70$), $-8.90\times10^{-5}$, 0~min, $+79.13$~m, and $-29.05$~s, respectively. The 427 and 430 empty sets are excluded from these conditional means.}
 
 \section{Repository}
 
-The source code, the controlled-instance generator, the evaluator, and the result records named in S1.4 are in the GitHub repository epsilon-protected-open-routing, release manuscript-20261022, at \url{https://github.com/swx441/epsilon-protected-open-routing/releases/tag/manuscript-20261022}. The Amazon Last Mile raw data, the normalized matrices derived from it, and the third-party solvers are not included. The interpreter that holds the pinned packages of S1.1, and that produced the Amazon rerun, is not identified by the run logs, which do not record its minor version. The road-network preprocessing used Python~3.8.0. The host configuration is in S1.2; the physical CPU model is not in the console record and cannot be stated.
+The original algorithm source, controlled-instance generator, evaluator, and original records are included in the tagged release snapshot at \url{https://github.com/swx441/epsilon-protected-open-routing/releases/tag/manuscript-20261022}; the same source snapshot is included under \path{revision_data/reproduction_code/}. Revision analysis scripts and result files are included under \path{revision_data/}. The Amazon Last Mile raw data, normalized matrices, and third-party solvers are not redistributed. All experiments reported in the revised manuscript used the L40S cloud host and Python~3.8.0; the routing solvers ran on CPU. The host configuration is in S1.2; the physical CPU model was not recorded.
 
 \section{Median and Interquartile Range in the 24-Node Main Experiment}
 
-The instances, seeds, and budget below are the same as in Tables~9 and~10 and Supplementary Table~S4 of the manuscript, and the source of the records is given in S1.4.
+The instances, seeds, and budget below are the same as in Tables~9 and~10 of the manuscript and Supplementary Table~S4, and the source of the records is given in S1.4.
 
 \subsection*{Supplementary Table S2. Median and interquartile range in the 24-node main experiment}
 
@@ -145,11 +309,11 @@ Nearest-Neighbor & 0.0877 (0.0136) & 312.6 (163.8) & 3011 (226) & 3382 (263) \\
 \end{tabular}
 \end{center}
 
-Each cell is the median, with the interquartile range in parentheses. Tardiness is in generated time units. The instances are the same 60 as in Table~9 of the manuscript.
+Each cell is the median, with the interquartile range in parentheses. Tardiness is reported as $\widetilde{T}_{\mathrm{late}}$ (generated route total divided by 60). The instances are the same 60 as in Table~9 of the manuscript.
 
-The median of $J_{\mathrm{WL}}$ differs from the mean in Table~9. The gap comes from the concentrated-urgency scenario, whose $J_{\mathrm{WL}}$ clusters near 0.027 and pulls the mean down. With 20 instances in each scenario, the median falls in one of the other two. By the median, JWL-ALNS remained the lowest of the seven methods. The median gaps against the three same-objective heuristics were 0.0053 to 0.0087, larger than the mean gaps of 0.0045 to 0.0051; once the concentrated scenario pulls the mean down, the gap is proportionally larger. The median $J_{\mathrm{WL}}$ of OR-Tools was 0.0824, equal to the values reported for Weighted MLP-ILS and RLS when rounded to three decimal places. Its mean is higher because the concentrated scenario does not pull it down.
+The median of $J_{\mathrm{WL}}$ differs from the mean in Table~9. The gap comes from the concentrated-urgency scenario, whose $J_{\mathrm{WL}}$ clusters near 0.027 and pulls the mean down. With 20 instances in each scenario, the median falls in one of the other two. By the median, JWL-ALNS remained the lowest of the seven methods. The median gaps against Priority-Greedy, Weighted MLP-ILS, and RLS were 0.0053 to 0.0087, larger than the mean gaps of 0.0045 to 0.0051; once the concentrated scenario pulls the mean down, the gap is proportionally larger. The median $J_{\mathrm{WL}}$ of OR-Tools was 0.0824, the same as RLS at the reported precision and close to 0.0826 for Weighted MLP-ILS. Its mean is higher because the concentrated scenario does not pull it down.
 
-The distributions of tardiness and distance point the same way as the means. Against the three same-objective heuristics, the median tardiness of JWL-ALNS was lower by 96 to 205 generated time units and the median distance by 775 to 900. Against OR-Tools and native ALNS the direction reverses: their median tardiness was lower by 56.6 and 77.4 generated time units, respectively, and their median distance was lower by 313 and 374 distance units, respectively. The median distance of Nearest-Neighbor was 150 higher than that of JWL-ALNS, in the same direction as the higher mean distance in Table~9.
+The distributions of tardiness and distance point the same way as the means. Against Priority-Greedy, Weighted MLP-ILS, and RLS, the median tardiness of JWL-ALNS was lower by 96 to 205 on the scaled tardiness measure and the median distance by 775 to 900. Against OR-Tools and native ALNS the direction reverses: their median tardiness was lower by 56.6 and 77.4 on the same scale, respectively, and their median distance was lower by 313 and 374 distance units, respectively. The median distance of Nearest-Neighbor was 150 higher than that of JWL-ALNS, in the same direction as the higher mean distance in Table~9.
 
 \subsection*{Supplementary Table S3. Median and interquartile range under three service-pressure scenarios}
 
@@ -182,19 +346,19 @@ Tight time windows & Native ALNS & 0.0888 (0.0069) & 424.9 (23.7) & 2488 (132) &
 \end{tabular}
 \end{center}
 
-Each cell is the median, with the interquartile range in parentheses, over 20 instances per scenario. Tardiness is in generated time units. The median of Nearest-Neighbor over the pooled 60 instances is in Supplementary Table~S2.
+Each cell is the median, with the interquartile range in parentheses, over 20 instances per scenario. Tardiness is reported as $\widetilde{T}_{\mathrm{late}}$ (generated route total divided by 60). The median of Nearest-Neighbor over the pooled 60 instances is in Supplementary Table~S2.
 
-The medians point the same way as the means in Table~10 and Supplementary Table~S4 of the manuscript. In the routine and tight time-window scenarios, the median $J_{\mathrm{WL}}$ of JWL-ALNS was the lowest. Under concentrated urgency it equalled the median of Weighted MLP-ILS and RLS and was lower than that of Priority-Greedy.
+Supplementary Table~S3 reports medians for the scenarios in Table~10 of the manuscript and Supplementary Table~S4. In the routine and tight time-window scenarios, the median $J_{\mathrm{WL}}$ of JWL-ALNS was the lowest. Under concentrated urgency it equalled the median of Weighted MLP-ILS and RLS and was lower than that of Priority-Greedy.
 
 The medians of tardiness and distance point the same way. OR-Tools and native ALNS had lower median tardiness and distance in all three scenarios, with the smallest gap in the routine scenario and the largest under concentrated urgency.
 
-\section{Tables Moved Out of the Manuscript}
+\section{Additional Experimental Results}
 
 The tables below keep the values that the manuscript no longer prints in full. Each one is cited at its first mention in the manuscript, and none of the values was recomputed.
 
 \subsection*{Supplementary Table S4. Full stratification of the main experiment under three service-pressure scenarios}
 
-The manuscript prints only the four methods that use $J_{\mathrm{WL}}$ as the first key, and only tardiness, distance, and envelope feasibility. This table adds OR-Tools and native ALNS, travel time, and mean $V$. Each block uses 20 instances. The operational envelope is determined by $P^{\mathrm{NN}}$ frozen before the runs, and every method uses the same boundary.
+The manuscript's scenario table prints JWL-ALNS, the urgency-to-travel-time Priority-Greedy construction, and the two local-search comparators Weighted MLP-ILS and RLS, with tardiness, distance, and envelope feasibility. Only the latter two comparators directly use $J_{\mathrm{WL}}$ as their first route-comparison key. This table adds OR-Tools and native ALNS, travel time, and mean $V$. Each block uses 20 instances. The operational envelope is determined by $P^{\mathrm{NN}}$ frozen before the runs, and every method uses the same boundary.
 
 \begin{center}
 \scriptsize
@@ -225,7 +389,7 @@ Tight time windows & Native ALNS & 0.089522 & 430.802 & 2501.100 & 2832.025 & 20
 \end{tabular}
 \end{center}
 
-Tardiness and travel time are in generated time units. OR-Tools and native ALNS were envelope-feasible on 20 of 20 instances in every scenario, and under concentrated urgency their $J_{\mathrm{WL}}$ was about 2.7 times that of the same-objective methods.
+Tardiness is the generated route total divided by 60. Travel time uses generated time units. OR-Tools and native ALNS were envelope-feasible on 20 of 20 instances in every scenario, and under concentrated urgency their $J_{\mathrm{WL}}$ was about 2.7 times that of these urgency-aware comparators.
 
 \subsection*{Supplementary Table S5. Paired comparisons of tardiness and distance in the 24-node main experiment}
 
@@ -254,7 +418,7 @@ Nearest-Neighbor & Distance & $-124.3$ & [$-195.1$, $-54.0$] & $0.006$ & $+0.438
 \end{tabular}
 \end{center}
 
-Against the three heuristics that use $J_{\mathrm{WL}}$ as the first key, both tardiness and distance were lower, every interval lay below zero, and every adjusted $p$-value was below 0.001. Against OR-Tools and native ALNS the direction reverses on both metrics: their routes are shorter and less tardy, and their $J_{\mathrm{WL}}$ is higher. Nearest-Neighbor falls between the two groups, with higher tardiness and lower distance.
+Against the urgency-based Priority-Greedy construction and the two direct $J_{\mathrm{WL}}$ local-search comparators, both tardiness and distance were lower, every interval lay below zero, and every adjusted $p$-value was below 0.001. Against OR-Tools and native ALNS the direction reverses on both metrics: their routes are shorter and less tardy, and their $J_{\mathrm{WL}}$ is higher. Compared with Nearest-Neighbor, JWL-ALNS had higher tardiness and lower distance. Tardiness differences use the scaled route totals.
 
 \subsection*{Supplementary Table S6. Results under different urgency curvatures}
 
@@ -264,7 +428,7 @@ Changing $\gamma$ changes the urgency weights and therefore the objective itself
 \small
 \begin{tabular}{cccccc}
 \toprule
-$\gamma$ & $J_{\mathrm{WL}}$ & Tardiness & Distance & Travel time & Instances rewritten \\
+$\gamma$ & $J_{\mathrm{WL}}$ & Tardiness & Distance & Travel time & Outputs changed \\
 \midrule
 0.5 & 0.0650 & 351.407 & 2853.1 & 3249.066 & 9/15 \\
 1.0 & 0.0620 & 356.491 & 2817.9 & 3216.299 & 5/15 \\
@@ -274,7 +438,7 @@ $\gamma$ & $J_{\mathrm{WL}}$ & Tardiness & Distance & Travel time & Instances re
 \end{tabular}
 \end{center}
 
-Each row uses five seeds in each of three scenario classes, 15 instances in total, reselected at $\varepsilon=0.05$ from the archive saved at 0.06. Tardiness and travel time are in generated time units. The absolute values are not those of the 24-node main experiment.
+Outputs changed counts routes that differ from the priority-only output of the same search at each curvature. Each row uses five seeds in each of three scenario classes, 15 instances in total, reselected at $\varepsilon=0.05$ from the archive saved at 0.06. Tardiness is the generated route total divided by 60. Travel time uses generated time units. The absolute values are not those of the 24-node main experiment.
 
 \subsection*{Supplementary Table S7. Protected band under different urgency weights, with absolute values}
 
@@ -285,7 +449,7 @@ The manuscript keeps the change columns. This table adds the absolute level of e
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccccc}
 \toprule
-$\lambda$ & $J_{\mathrm{WL}}$ & Tardiness & Distance & Travel time & Instances rewritten & $\Delta J_{\mathrm{WL}}$ & Change in tardiness \\
+$\lambda$ & $J_{\mathrm{WL}}$ & Tardiness & Distance & Travel time & Outputs changed & $\Delta J_{\mathrm{WL}}$ & Change in tardiness \\
 \midrule
 $(0,1,0)$ & 0.0460 & 456.834 & 3272.3 & 3711.538 & 23/60 & +0.62\% & $-$1.51\% \\
 $(0.20,0.20,0.60)$ & 0.0608 & 364.095 & 2939.1 & 3335.985 & 20/60 & +0.53\% & $-$1.49\% \\
@@ -295,6 +459,6 @@ $(1/3,1/3,1/3)$ & 0.0617 & 358.548 & 2861.7 & 3247.212 & 20/60 & +0.45\% & $-$1.
 \end{tabular}
 \end{center}
 
-$\Delta J_{\mathrm{WL}}$ and the change in tardiness are the protected output relative to the priority-only route of the same search, computed as the ratio of the means. The rows are reselected at $\varepsilon=0.05$ from the archive saved at 0.06. Tardiness and travel time are in generated time units. The absolute values are not those of the 24-node main experiment: 0.0614 is not the 0.061340 reported there.
+Outputs changed counts routes that differ from the priority-only output of the same search at each weight setting. Relative changes in $J_{\mathrm{WL}}$ and tardiness are calculated from the means for these two output rules. The rows are reselected at $\varepsilon=0.05$ from the archive saved at 0.06. Tardiness is the generated route total divided by 60. Travel time uses generated time units. The absolute values are not those of the 24-node main experiment: 0.0614 is not the 0.061340 reported there.
 
 \end{document}

@@ -1,5 +1,19 @@
 # Epsilon-protected output for budgeted open last-mile routing
 
+## Major revision: code and results
+
+This repository includes the analysis scripts and records for the major revision of manuscript mathematics-4753458. Start with the [revision reproduction guide](supplementary/revision_data/README.md) and the [revised supplementary material](supplementary/S1_merged.pdf). The guide maps current manuscript tables and figures to the records, seeds, search budgets, and archive-reselection procedures. Historical filenames do not necessarily match the current table numbers.
+
+The original solver Python files are unchanged from the submission snapshot. The revision adds analyses and a corrected Amazon replay after aligning stop IDs. Original Amazon result records remain available for provenance; the corrected records under `supplementary/revision_data/amazon_corrected_rerun/` support the revised Amazon results. The [original submission tag](https://github.com/swx441/epsilon-protected-open-routing/tree/manuscript-20261022) remains available independently.
+
+The revision package includes urgency-group analyses, archive diagnostics, randomized urgency placement, weight sensitivity, and operational-cap archive reselection. The original Amazon input data and five saved road-network graph snapshots are not redistributed; see the reproduction guide for the implications for rerunning the replay. Saved records and code are provided for inspection; wall-clock-limited search reruns need not reproduce every result bit for bit.
+
+The authors report that the experiments used Python 3.8.0 on a cloud host with 24 virtual CPUs and an NVIDIA L40S GPU. The routing solvers ran on CPU; the GPU did not accelerate the searches. The physical CPU model was not recorded. The package pins are in `supplementary/revision_data/reproduction_code/requirements.txt`.
+
+The remainder of this README describes the original submission snapshot. For current table numbers and corrected records, use the revision guide above.
+
+## Original submission snapshot
+
 Repository: [epsilon-protected-open-routing](https://github.com/swx441/epsilon-protected-open-routing), release [manuscript-20261022](https://github.com/swx441/epsilon-protected-open-routing/releases/tag/manuscript-20261022).
 
 Code and result records for the manuscript *A Large Neighborhood Search for the Open Vehicle Routing Problem with Urgency-Weighted Service Latency and Tolerance-Constrained Route Selection by Tardiness and Distance*, submitted to *Mathematics*.
@@ -21,7 +35,7 @@ The method in the manuscript is JWL-ALNS. The formal protection tolerance is `0.
 
 ## Software
 
-The tables were produced with the packages in `requirements.txt`. Supplementary S1 states which interpreter is known. Python 3.8.0 is the environment that built the driving networks for the distances in Section 6.7. The console record of the controlled comparisons and the Amazon rerun gives the package versions and not the Python version.
+The original package pins appear in `requirements.txt`. The experiment environment was subsequently clarified by the authors; see the major-revision note above and the revised supplement.
 
 ```text
 numpy==1.24.4
@@ -49,7 +63,7 @@ Do not expect a new run to reproduce the published tables bit for bit. Supplemen
 
 ## Table records
 
-Paths below are the ones named in Supplementary S1.
+The following table is preserved for historical context and uses submitted-era numbering and records. Use the revision guide for current table numbers and the corrected Amazon results.
 
 | Manuscript | File |
 | --- | --- |

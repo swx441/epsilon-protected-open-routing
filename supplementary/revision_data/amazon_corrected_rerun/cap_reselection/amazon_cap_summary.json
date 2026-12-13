@@ -1,0 +1,32 @@
+{
+  "travel_cap": {
+    "runs": 500,
+    "with_eligible_candidate": 73,
+    "empty_eligible_set": 427,
+    "original_outputs_feasible": 59,
+    "rescues": 14,
+    "archive_entries": 2944,
+    "runs_feasible_without_band": 500,
+    "mean_deltas": {
+      "J_WL": -9.089058599655185e-05,
+      "late_minutes": 0.0,
+      "total_distance": 82.54246575342509,
+      "total_travel_time": -29.965753424657585
+    }
+  },
+  "full_envelope": {
+    "runs": 500,
+    "with_eligible_candidate": 70,
+    "empty_eligible_set": 430,
+    "original_outputs_feasible": 57,
+    "rescues": 13,
+    "archive_entries": 2944,
+    "runs_feasible_without_band": 464,
+    "mean_deltas": {
+      "J_WL": -8.903016413214613e-05,
+      "late_minutes": 0.0,
+      "total_distance": 79.1342857142861,
+      "total_travel_time": -29.047142857142912
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Full runtime used by the registered IET ITS protocol.
+# Reported formal runs and revision analyses used Python 3.8.0.
+# The historical filename is retained for existing manuscript references.
+numpy==1.24.4
+scipy==1.10.1
+ortools==9.10.4067
+pyvrp==0.6.3
+alns==6.0.0

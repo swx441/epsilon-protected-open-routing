@@ -1,0 +1,71 @@
+{
+  "pairing": "same seed, same grid/window/service-time instance; only the six urgent labels are relocated",
+  "protected_output_comparison": true,
+  "n_pairs": 20,
+  "bootstrap": {
+    "resamples": 20000,
+    "seed": 20261208,
+    "interval": "percentile 95%"
+  },
+  "test": "exact two-sided paired sign-flip test on the mean difference; Holm adjustment across four metrics",
+  "output_rewrite_counts": {
+    "fixed": {
+      "changed_routes": 1,
+      "instances": 20
+    },
+    "random": {
+      "changed_routes": 1,
+      "instances": 20
+    }
+  },
+  "results": [
+    {
+      "metric": "J_WL",
+      "fixed_protected_mean": 0.02725112152400922,
+      "random_protected_mean": 0.03622147852489717,
+      "paired_difference_random_minus_fixed": 0.00897035700088795,
+      "bootstrap_95pct_ci": [
+        0.006784323673119689,
+        0.011153333356202558
+      ],
+      "sign_flip_p": 3.814697265625e-06,
+      "holm_adjusted_p": 1.52587890625e-05
+    },
+    {
+      "metric": "urgent_miss_rate",
+      "fixed_protected_mean": 0.0,
+      "random_protected_mean": 0.05833333333333333,
+      "paired_difference_random_minus_fixed": 0.05833333333333333,
+      "bootstrap_95pct_ci": [
+        0.025,
+        0.09166666666666667
+      ],
+      "sign_flip_p": 0.015625,
+      "holm_adjusted_p": 0.03125
+    },
+    {
+      "metric": "urgent_mean_tardiness",
+      "fixed_protected_mean": 0.0,
+      "random_protected_mean": 11.309464683032811,
+      "paired_difference_random_minus_fixed": 11.309464683032811,
+      "bootstrap_95pct_ci": [
+        2.7555603515513765,
+        22.05596163271958
+      ],
+      "sign_flip_p": 0.015625,
+      "holm_adjusted_p": 0.03125
+    },
+    {
+      "metric": "urgent_mean_service_start",
+      "fixed_protected_mean": 629.2572385433248,
+      "random_protected_mean": 824.7450432086068,
+      "paired_difference_random_minus_fixed": 195.48780466528197,
+      "bootstrap_95pct_ci": [
+        138.18025924882576,
+        256.7481586108211
+      ],
+      "sign_flip_p": 5.7220458984375e-06,
+      "holm_adjusted_p": 1.71661376953125e-05
+    }
+  ]
+}

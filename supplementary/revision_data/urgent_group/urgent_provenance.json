@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "table09_12_jwl_alns.csv": "46c39d92f640e67630efcc6bdec0b47898c76d93ecdcd9a66563f834625e1367",
+    "table09_12_same_objective.csv": "a324c5faa2fb7de974adad4326d45389fbd8077be678309bf508524d62ce5419",
+    "table09_12_travel_time.csv": "bf6c9348496ad9e41ed9758146b47925143ecf9db2ddef6f5c7e99262634d94a"
+  },
+  "bootstrap_seed": 20261205,
+  "bootstrap_resamples": 20000,
+  "signflip_resamples": 100000,
+  "formal_cases": 60,
+  "routes": 480,
+  "reconciled_metrics_per_route": 4
+}

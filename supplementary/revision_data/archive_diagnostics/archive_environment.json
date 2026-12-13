@@ -1,0 +1,13 @@
+{
+  "python": "3.8.0 (tags/v3.8.0:fa919fd, Oct 14 2019, 19:37:50) [MSC v.1916 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "numpy": "1.24.4",
+  "alns": "6.0.0",
+  "scipy": "1.10.1",
+  "workers": 4,
+  "release_commit": "1220bfeab6984168a33a3a88bdc571502ec99b04",
+  "epsilon": 0.05,
+  "capacity": 24,
+  "search_budget_sec": 5.0,
+  "n_cases": 60
+}

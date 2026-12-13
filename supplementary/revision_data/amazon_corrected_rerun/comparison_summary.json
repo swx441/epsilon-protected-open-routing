@@ -1,0 +1,690 @@
+{
+  "pending_baselines": [],
+  "methods": [
+    {
+      "algorithm": "JWL-ALNS",
+      "source": "corrected_search",
+      "runs": 500,
+      "envelope_pass": 57,
+      "travel_cap_fail": 441,
+      "distance_cap_fail": 252,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.050534730012984364,
+      "late_minutes": 0.0,
+      "total_distance": 37838.707200000004,
+      "total_travel_time": 6299.209400000001,
+      "urgent_miss_pct": 0.0
+    },
+    {
+      "algorithm": "JWL-ALNS priority-only",
+      "source": "corrected_search",
+      "runs": 500,
+      "envelope_pass": 58,
+      "travel_cap_fail": 438,
+      "distance_cap_fail": 301,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.050060076659175286,
+      "late_minutes": 0.0,
+      "total_distance": 38579.14940000001,
+      "total_travel_time": 6324.658800000001,
+      "urgent_miss_pct": 0.0
+    },
+    {
+      "algorithm": "Historical driver route replay",
+      "source": "submitted_route_rescored",
+      "runs": 500,
+      "envelope_pass": 430,
+      "travel_cap_fail": 60,
+      "distance_cap_fail": 10,
+      "late_cap_fail": 5,
+      "urgent_misses": 10,
+      "urgent_stops": 8560,
+      "J_WL": 0.08481468445942175,
+      "late_minutes": 0.4201166666666644,
+      "total_distance": 32264.818,
+      "total_travel_time": 5209.9529999999995,
+      "urgent_miss_pct": 0.11682242990654206
+    },
+    {
+      "algorithm": "Native ALNS",
+      "source": "submitted_route_rescored",
+      "runs": 500,
+      "envelope_pass": 469,
+      "travel_cap_fail": 0,
+      "distance_cap_fail": 0,
+      "late_cap_fail": 31,
+      "urgent_misses": 129,
+      "urgent_stops": 8560,
+      "J_WL": 0.08437920119479289,
+      "late_minutes": 13.560740000000001,
+      "total_distance": 30823.093800000002,
+      "total_travel_time": 4389.862800000001,
+      "urgent_miss_pct": 1.5070093457943925
+    },
+    {
+      "algorithm": "OR-Tools Open-SVRPTW",
+      "source": "submitted_route_rescored",
+      "runs": 500,
+      "envelope_pass": 500,
+      "travel_cap_fail": 0,
+      "distance_cap_fail": 0,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.08416615974394534,
+      "late_minutes": 0.0,
+      "total_distance": 30481.637600000002,
+      "total_travel_time": 4330.118600000001,
+      "urgent_miss_pct": 0.0
+    },
+    {
+      "algorithm": "Priority-distance greedy heuristic",
+      "source": "submitted_route_rescored",
+      "runs": 500,
+      "envelope_pass": 295,
+      "travel_cap_fail": 200,
+      "distance_cap_fail": 60,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.06832051643805888,
+      "late_minutes": 0.0,
+      "total_distance": 35061.31,
+      "total_travel_time": 5580.62,
+      "urgent_miss_pct": 0.0
+    },
+    {
+      "algorithm": "Travel-time nearest-neighbour baseline",
+      "source": "submitted_route_rescored",
+      "runs": 500,
+      "envelope_pass": 500,
+      "travel_cap_fail": 0,
+      "distance_cap_fail": 0,
+      "late_cap_fail": 0,
+      "urgent_misses": 155,
+      "urgent_stops": 8560,
+      "J_WL": 0.08525334980954469,
+      "late_minutes": 15.642583333333329,
+      "total_distance": 32764.096000000005,
+      "total_travel_time": 4965.079,
+      "urgent_miss_pct": 1.810747663551402
+    },
+    {
+      "algorithm": "AMW-MOPP priority-aware open path",
+      "source": "corrected_search",
+      "runs": 500,
+      "envelope_pass": 122,
+      "travel_cap_fail": 378,
+      "distance_cap_fail": 267,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.061025859985588335,
+      "late_minutes": 0.0,
+      "total_distance": 40689.540799999995,
+      "total_travel_time": 7032.7576,
+      "urgent_miss_pct": 0.0
+    },
+    {
+      "algorithm": "PyVRP-HGS Open-SVRPTW",
+      "source": "corrected_search",
+      "runs": 500,
+      "envelope_pass": 0,
+      "travel_cap_fail": 500,
+      "distance_cap_fail": 500,
+      "late_cap_fail": 283,
+      "urgent_misses": 999,
+      "urgent_stops": 8560,
+      "J_WL": 0.12170406883287518,
+      "late_minutes": 215.30426666666665,
+      "total_distance": 78905.70479999999,
+      "total_travel_time": 15493.5488,
+      "urgent_miss_pct": 11.67056074766355
+    },
+    {
+      "algorithm": "Randomized Local Search comparator",
+      "source": "corrected_search",
+      "runs": 500,
+      "envelope_pass": 3,
+      "travel_cap_fail": 497,
+      "distance_cap_fail": 492,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.05891535039879559,
+      "late_minutes": 0.0,
+      "total_distance": 55193.0382,
+      "total_travel_time": 10424.086599999999,
+      "urgent_miss_pct": 0.0
+    },
+    {
+      "algorithm": "Weighted Minimum-Latency ILS",
+      "source": "corrected_search",
+      "runs": 500,
+      "envelope_pass": 0,
+      "travel_cap_fail": 500,
+      "distance_cap_fail": 499,
+      "late_cap_fail": 0,
+      "urgent_misses": 0,
+      "urgent_stops": 8560,
+      "J_WL": 0.05803373948169428,
+      "late_minutes": 0.0,
+      "total_distance": 53953.826,
+      "total_travel_time": 10179.019199999999,
+      "urgent_miss_pct": 0.0
+    }
+  ],
+  "placements": [
+    {
+      "low": 20,
+      "high": 39,
+      "routes": 2,
+      "J_WL": {
+        "method_mean": 0.14563885528441825,
+        "reference_mean": 0.2067655182281937,
+        "pct_change": -29.563277023934866,
+        "improved": 2,
+        "median_pct": -29.632951178173084,
+        "p10_pct": -30.295070087233142,
+        "p90_pct": -28.970832269113025,
+        "wilcoxon_p": 0.5
+      },
+      "total_distance": {
+        "method_mean": 17509.200000000004,
+        "reference_mean": 15331.799999999997,
+        "pct_change": 14.201854968105554,
+        "improved": 0,
+        "median_pct": 14.02621667026438,
+        "p10_pct": 11.287491773400587,
+        "p90_pct": 16.764941567128176
+      }
+    },
+    {
+      "low": 40,
+      "high": 59,
+      "routes": 19,
+      "J_WL": {
+        "method_mean": 0.064006921568271,
+        "reference_mean": 0.10403208218144507,
+        "pct_change": -38.473862844891585,
+        "improved": 19,
+        "median_pct": -40.72460562538674,
+        "p10_pct": -47.27465656176492,
+        "p90_pct": -28.41989617998194,
+        "wilcoxon_p": 3.814697265625e-06
+      },
+      "total_distance": {
+        "method_mean": 33436.31368421052,
+        "reference_mean": 29241.868421052626,
+        "pct_change": 14.343971468451432,
+        "improved": 2,
+        "median_pct": 16.09300185032827,
+        "p10_pct": 1.2389097984741104,
+        "p90_pct": 22.841017037902514
+      }
+    },
+    {
+      "low": 60,
+      "high": 80,
+      "routes": 79,
+      "J_WL": {
+        "method_mean": 0.04488688330294242,
+        "reference_mean": 0.07710541579795357,
+        "pct_change": -41.78504474891407,
+        "improved": 79,
+        "median_pct": -41.790601186422485,
+        "p10_pct": -53.148639913091884,
+        "p90_pct": -28.81072228296897,
+        "wilcoxon_p": 1.149055714851407e-14
+      },
+      "total_distance": {
+        "method_mean": 39412.1817721519,
+        "reference_mean": 33420.54050632912,
+        "pct_change": 17.928020238595764,
+        "improved": 1,
+        "median_pct": 16.591041520023552,
+        "p10_pct": 6.605557393351492,
+        "p90_pct": 30.994177209586244
+      }
+    }
+  ],
+  "jwl_alns_vs": {
+    "JWL-ALNS priority-only": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.05006007665917529,
+        "pct_change": 0.9481674529598694,
+        "improved": 0,
+        "median_pct": 0.8073874892545851,
+        "p10_pct": 0.17253417028207263,
+        "p90_pct": 2.0129321196927275,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.0,
+        "pct_change": null,
+        "improved": 0,
+        "median_pct": null,
+        "p10_pct": null,
+        "p90_pct": null
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 38579.149399999995,
+        "pct_change": -1.9192807812398072,
+        "improved": 100,
+        "median_pct": -1.6750333796897166,
+        "p10_pct": -3.663659289035753,
+        "p90_pct": -0.5945187395113127
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 6324.658799999999,
+        "pct_change": -0.40238376179280166,
+        "improved": 53,
+        "median_pct": -0.15665840898340666,
+        "p10_pct": -2.3387452101295123,
+        "p90_pct": 1.4228747666025245
+      }
+    },
+    "Historical driver route replay": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.08481468445942175,
+        "pct_change": -40.41747565875588,
+        "improved": 100,
+        "median_pct": -41.56299924558316,
+        "p10_pct": -52.5486661346593,
+        "p90_pct": -28.70693041399174,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.42011666666666436,
+        "pct_change": -100.0,
+        "improved": 1,
+        "median_pct": -100.0,
+        "p10_pct": -100.0,
+        "p90_pct": -100.0
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 32264.817999999992,
+        "pct_change": 17.275439768480982,
+        "improved": 3,
+        "median_pct": 16.471554228162546,
+        "p10_pct": 5.672009943609804,
+        "p90_pct": 29.409289901687615
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 5209.9529999999995,
+        "pct_change": 20.907221235968933,
+        "improved": 3,
+        "median_pct": 21.498508414755445,
+        "p10_pct": 7.193526225367748,
+        "p90_pct": 35.38794718780292
+      }
+    },
+    "Native ALNS": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.08437920119479289,
+        "pct_change": -40.10996869202064,
+        "improved": 100,
+        "median_pct": -40.59150950733884,
+        "p10_pct": -53.9638464638768,
+        "p90_pct": -27.178521132399688,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 13.560740000000004,
+        "pct_change": -100.0,
+        "improved": 21,
+        "median_pct": -100.0,
+        "p10_pct": -100.0,
+        "p90_pct": -100.0
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 30823.093800000002,
+        "pct_change": 22.760899491536435,
+        "improved": 0,
+        "median_pct": 21.961594353152613,
+        "p10_pct": 11.892443097151304,
+        "p90_pct": 36.85135644986573
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 4389.8628,
+        "pct_change": 43.49444816361914,
+        "improved": 0,
+        "median_pct": 43.59400022908372,
+        "p10_pct": 29.993515668372158,
+        "p90_pct": 58.78114092515396
+      }
+    },
+    "OR-Tools Open-SVRPTW": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.08416615974394537,
+        "pct_change": -39.9583749968827,
+        "improved": 100,
+        "median_pct": -40.65907278333928,
+        "p10_pct": -52.857526927519345,
+        "p90_pct": -26.870987813925744,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.0,
+        "pct_change": null,
+        "improved": 0,
+        "median_pct": null,
+        "p10_pct": null,
+        "p90_pct": null
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 30481.6376,
+        "pct_change": 24.136070694574506,
+        "improved": 0,
+        "median_pct": 23.07792086848498,
+        "p10_pct": 13.24041090410281,
+        "p90_pct": 39.1141753362759
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 4330.118599999999,
+        "pct_change": 45.47429255170981,
+        "improved": 0,
+        "median_pct": 45.322726825732246,
+        "p10_pct": 32.20074687798139,
+        "p90_pct": 60.86873599555602
+      }
+    },
+    "Priority-distance greedy heuristic": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.06832051643805888,
+        "pct_change": -26.032862970524484,
+        "improved": 100,
+        "median_pct": -21.31793179120805,
+        "p10_pct": -37.42337454501513,
+        "p90_pct": -10.224537079485584,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.0,
+        "pct_change": null,
+        "improved": 0,
+        "median_pct": null,
+        "p10_pct": null,
+        "p90_pct": null
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 35061.31,
+        "pct_change": 7.9215442891324095,
+        "improved": 10,
+        "median_pct": 7.24575614910502,
+        "p10_pct": 0.026271069594599065,
+        "p90_pct": 18.26240675942486
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 5580.62,
+        "pct_change": 12.876515512613285,
+        "improved": 9,
+        "median_pct": 14.234049457547382,
+        "p10_pct": 2.131266836834325,
+        "p90_pct": 25.821121492301028
+      }
+    },
+    "Travel-time nearest-neighbour baseline": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.08525334980954469,
+        "pct_change": -40.72405351123616,
+        "improved": 100,
+        "median_pct": -41.255850543181964,
+        "p10_pct": -54.05917121520178,
+        "p90_pct": -26.39789418729312,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 15.642583333333327,
+        "pct_change": -100.0,
+        "improved": 21,
+        "median_pct": -100.0,
+        "p10_pct": -100.0,
+        "p90_pct": -100.0
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 32764.096000000005,
+        "pct_change": 15.488329664276401,
+        "improved": 1,
+        "median_pct": 15.182432317848116,
+        "p10_pct": 5.313633511308633,
+        "p90_pct": 26.591827006581493
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 4965.079000000001,
+        "pct_change": 26.870275377290053,
+        "improved": 0,
+        "median_pct": 28.255635992126482,
+        "p10_pct": 15.020554398564853,
+        "p90_pct": 43.591450983135545
+      }
+    },
+    "AMW-MOPP priority-aware open path": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.06102585998558834,
+        "pct_change": -17.191285751780526,
+        "improved": 100,
+        "median_pct": -16.37099334043493,
+        "p10_pct": -22.810280891611903,
+        "p90_pct": -9.910617331257926,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.0,
+        "pct_change": null,
+        "improved": 0,
+        "median_pct": null,
+        "p10_pct": null,
+        "p90_pct": null
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 40689.540799999995,
+        "pct_change": -7.0063056597581275,
+        "improved": 56,
+        "median_pct": -5.715677403481745,
+        "p10_pct": -19.516021528795164,
+        "p90_pct": 11.399768925000343
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 7032.757599999998,
+        "pct_change": -10.43044907448536,
+        "improved": 60,
+        "median_pct": -9.113149491757543,
+        "p10_pct": -30.2906564367022,
+        "p90_pct": 16.502820225459963
+      }
+    },
+    "PyVRP-HGS Open-SVRPTW": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.12170406883287517,
+        "pct_change": -58.47737015072275,
+        "improved": 100,
+        "median_pct": -59.00146925275236,
+        "p10_pct": -68.50330461209424,
+        "p90_pct": -47.59974324643464,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 215.30426666666662,
+        "pct_change": -100.0,
+        "improved": 77,
+        "median_pct": -100.0,
+        "p10_pct": -100.0,
+        "p90_pct": -100.0
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 78905.7048,
+        "pct_change": -52.045663496817276,
+        "improved": 100,
+        "median_pct": -46.89274691128231,
+        "p10_pct": -58.8353498631497,
+        "p90_pct": -38.01591418118186
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 15493.548799999999,
+        "pct_change": -59.34301765648422,
+        "improved": 100,
+        "median_pct": -57.09667054732189,
+        "p10_pct": -65.16574291511435,
+        "p90_pct": -48.794205516835284
+      }
+    },
+    "Randomized Local Search comparator": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.058915350398795585,
+        "pct_change": -14.224850279397739,
+        "improved": 100,
+        "median_pct": -14.388866556142343,
+        "p10_pct": -19.43322646132051,
+        "p90_pct": -9.475773207560474,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.0,
+        "pct_change": null,
+        "improved": 0,
+        "median_pct": null,
+        "p10_pct": null,
+        "p90_pct": null
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 55193.03819999998,
+        "pct_change": -31.442971008615327,
+        "improved": 100,
+        "median_pct": -29.967329050566516,
+        "p10_pct": -39.73606576257748,
+        "p90_pct": -20.004547201067506
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 10424.086599999999,
+        "pct_change": -39.57063441894275,
+        "improved": 100,
+        "median_pct": -38.83805991964732,
+        "p10_pct": -45.377963917622395,
+        "p90_pct": -31.23488447166352
+      }
+    },
+    "Weighted Minimum-Latency ILS": {
+      "J_WL": {
+        "method_mean": 0.05053473001298436,
+        "reference_mean": 0.05803373948169429,
+        "pct_change": -12.921809856963229,
+        "improved": 100,
+        "median_pct": -12.66281727095608,
+        "p10_pct": -17.629284166236708,
+        "p90_pct": -8.101498179352888,
+        "wilcoxon_p": 3.8965598450959084e-18
+      },
+      "late_minutes": {
+        "method_mean": 0.0,
+        "reference_mean": 0.0,
+        "pct_change": null,
+        "improved": 0,
+        "median_pct": null,
+        "p10_pct": null,
+        "p90_pct": null
+      },
+      "total_distance": {
+        "method_mean": 37838.707200000004,
+        "reference_mean": 53953.825999999994,
+        "pct_change": -29.86835224623364,
+        "improved": 100,
+        "median_pct": -29.227232329179998,
+        "p10_pct": -38.47630390662305,
+        "p90_pct": -17.96339179826828
+      },
+      "total_travel_time": {
+        "method_mean": 6299.2094,
+        "reference_mean": 10179.019199999999,
+        "pct_change": -38.1157528418848,
+        "improved": 100,
+        "median_pct": -37.09868560828609,
+        "p10_pct": -44.53399133297463,
+        "p90_pct": -29.22355381203073
+      }
+    }
+  },
+  "distance_excluding_fallback_routes": {
+    "total_distance": {
+      "method_mean": 37207.368210526314,
+      "reference_mean": 31828.081052631576,
+      "pct_change": 16.901072826223597,
+      "improved": 3,
+      "median_pct": 16.524633309549543,
+      "p10_pct": 6.1438262195577575,
+      "p90_pct": 28.849315075730892
+    }
+  },
+  "archive_cap": {
+    "travel_cap": {
+      "runs": 500,
+      "with_eligible_candidate": 73,
+      "empty_eligible_set": 427,
+      "original_outputs_feasible": 59,
+      "rescues": 14,
+      "archive_entries": 2944,
+      "runs_feasible_without_band": 500,
+      "mean_deltas": {
+        "J_WL": -9.089058599655185e-05,
+        "late_minutes": 0.0,
+        "total_distance": 82.54246575342509,
+        "total_travel_time": -29.965753424657585
+      }
+    },
+    "full_envelope": {
+      "runs": 500,
+      "with_eligible_candidate": 70,
+      "empty_eligible_set": 430,
+      "original_outputs_feasible": 57,
+      "rescues": 13,
+      "archive_entries": 2944,
+      "runs_feasible_without_band": 464,
+      "mean_deltas": {
+        "J_WL": -8.903016413214613e-05,
+        "late_minutes": 0.0,
+        "total_distance": 79.1342857142861,
+        "total_travel_time": -29.047142857142912
+      }
+    }
+  }
+}

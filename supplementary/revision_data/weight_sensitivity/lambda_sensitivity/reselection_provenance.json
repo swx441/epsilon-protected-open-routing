@@ -1,0 +1,43 @@
+{
+  "source_search_results": "fd418271a0e33279964bf889117fdc92175a8f189a44ab9eea7f011b182f8e3a",
+  "source_archives": "6099639d5ecebc5a3a7f0c736a207fb99f8331c1c5e7ac027263b0191452cd73",
+  "cases": 240,
+  "weight_settings": [
+    "(0.0, 1.0, 0.0)",
+    "(0.2, 0.2, 0.6)",
+    "(0.2, 0.6, 0.2)",
+    "(0.3333333333333333, 0.3333333333333333, 0.3333333333333333)"
+  ],
+  "seeds": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "scenarios": [
+    "concentrated_urgency",
+    "routine",
+    "tight_time_windows"
+  ],
+  "search_budget_sec": 5.0,
+  "archive_capacity": 24,
+  "archive_search_parameter_epsilon": 0.06,
+  "posthoc_reselection_epsilon": 0.05,
+  "outputs": 480
+}

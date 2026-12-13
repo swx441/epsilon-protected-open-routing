@@ -1,0 +1,2 @@
+# Preserve the byte-level hashes in the revision source manifest on all platforms.
+supplementary/revision_data/** -text

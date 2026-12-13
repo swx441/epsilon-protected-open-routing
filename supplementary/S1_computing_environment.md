@@ -1,3 +1,7 @@
+# Historical submission document
+
+This document is retained for provenance. Its table numbering and environment description predate the major revision. Use `S1_merged.pdf` and `revision_data/README.md` for the current manuscript, corrected Amazon records, and author-confirmed experiment environment.
+
 # Supplementary Material S1. Computing Environment, Reproduction Record, and Median Tables
 
 This file accompanies the manuscript "A Large Neighborhood Search for the Open Vehicle Routing Problem with Urgency-Weighted Service Latency and Tolerance-Constrained Route Selection by Tardiness and Distance". It records the software versions, seeds, budgets, and host configuration of the formal comparison, and it reports the medians and interquartile ranges that the manuscript summarizes in Section 6.2.
