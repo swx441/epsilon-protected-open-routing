@@ -2,6 +2,8 @@
 
 ## Major revision: code and results
 
+The manuscript literature review was subsequently updated to compare recent work and clarify route coverage and output-selection distinctions. The corresponding bibliography and a concise description are in [the literature update](supplementary/literature_update_20261213.md). These changes do not alter the algorithms, experiments, or result files in the published revision snapshot.
+
 This repository includes the analysis scripts and records for the major revision of manuscript mathematics-4753458. Start with the [revision reproduction guide](supplementary/revision_data/README.md) and the [revised supplementary material](supplementary/S1_merged.pdf). The guide maps current manuscript tables and figures to the records, seeds, search budgets, and archive-reselection procedures. Historical filenames do not necessarily match the current table numbers.
 
 The original solver Python files are unchanged from the submission snapshot. The revision adds analyses and a corrected Amazon replay after aligning stop IDs. Original Amazon result records remain available for provenance; the corrected records under `supplementary/revision_data/amazon_corrected_rerun/` support the revised Amazon results. The [original submission tag](https://github.com/swx441/epsilon-protected-open-routing/tree/manuscript-20261022) remains available independently.
