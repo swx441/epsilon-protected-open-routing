@@ -4,7 +4,7 @@
 
 The manuscript literature review was subsequently updated to compare recent work and clarify route coverage and output-selection distinctions. The corresponding bibliography and a concise description are in [the literature update](supplementary/literature_update_20261213.md). These changes do not alter the algorithms, experiments, or result files in the published revision snapshot.
 
-The synchronized clean manuscript layout is 35 pages. Its current section and table locations are recorded in [the manuscript layout map](supplementary/manuscript_layout_20261213.md). The bibliography in this repository matches the final clean manuscript. The marked manuscript retains one removed reference only to typeset its red-struck deleted citation. Layout synchronization does not change the frozen solver or experiment records.
+The synchronized clean manuscript layout is 36 pages. Its current section and table locations are recorded in [the manuscript layout map](supplementary/manuscript_layout_20261213.md). The bibliography in this repository matches the final clean manuscript. The marked manuscript retains one removed reference only to typeset its red-struck deleted citation. Layout synchronization does not change the frozen solver or experiment records.
 
 This repository includes the analysis scripts and records for the major revision of manuscript mathematics-4753458. Start with the [revision reproduction guide](supplementary/revision_data/README.md) and the [revised supplementary material](supplementary/S1_merged.pdf). The guide maps current manuscript tables and figures to the records, seeds, search budgets, and archive-reselection procedures. Historical filenames do not necessarily match the current table numbers.
 
