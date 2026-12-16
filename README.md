@@ -1,10 +1,20 @@
 # Epsilon-protected output for budgeted open last-mile routing
 
+## Current manuscript: second-round minor revision
+
+**Open Vehicle Routing with Urgency-Weighted Service Latency and Tolerance-Constrained Route Selection**
+
+Manuscript ID: `mathematics-4753458`, submitted to *Mathematics*. The title was shortened during the second-round minor revision. The current [supplementary material](supplementary/S1_merged.pdf) and its [LaTeX source](supplementary/S1_merged.tex) use this title.
+
+The [current bibliography](supplementary/manuscript_references.bib) contains 65 cited entries, including three studies added in this round. See the [minor-revision update](supplementary/minor_revision_update.md) for the literature additions and the [current manuscript layout map](supplementary/manuscript_layout_round2.md) for locations in the 36-page clean manuscript. The revision also clarifies selected passages, adds Figure 2 photograph credits and Figure 5 panel markers, and retains the images and layouts of Figures 1 and 2.
+
+This synchronization updates manuscript documentation and Supplementary Material S1. Solver code, experiment records, budgets, and seeds are unchanged. The frozen `revision-20261213` tag remains at commit `ef02db731614fc62994d45e387a0703b6d6f284f`; historical documents below retain the earlier manuscript title and numbering for provenance.
+
 ## Major revision: code and results
 
 The manuscript literature review was subsequently updated to compare recent work and clarify route coverage and output-selection distinctions. The corresponding bibliography and a concise description are in [the literature update](supplementary/literature_update_20261213.md). These changes do not alter the algorithms, experiments, or result files in the published revision snapshot.
 
-The synchronized clean manuscript layout is 36 pages. Its current section and table locations are recorded in [the manuscript layout map](supplementary/manuscript_layout_20261213.md). The bibliography in this repository matches the final clean manuscript. The marked manuscript retains one removed reference only to typeset its red-struck deleted citation. Layout synchronization does not change the frozen solver or experiment records.
+The [major-revision layout map](supplementary/manuscript_layout_20261213.md) is retained as a historical record. For current page locations and bibliography details, use the second-round links above. Documentation synchronization does not change the frozen solver or experiment records.
 
 This repository includes the analysis scripts and records for the major revision of manuscript mathematics-4753458. Start with the [revision reproduction guide](supplementary/revision_data/README.md) and the [revised supplementary material](supplementary/S1_merged.pdf). The guide maps current manuscript tables and figures to the records, seeds, search budgets, and archive-reselection procedures. Historical filenames do not necessarily match the current table numbers.
 

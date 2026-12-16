@@ -1,4 +1,6 @@
-# Manuscript layout and reference synchronization
+# Historical major-revision manuscript layout and reference synchronization
+
+This note records the first-round major-revision layout. For the current second-round title, bibliography, and page locations, see [the Round 2 map](manuscript_layout_round2.md). The counts and bibliography hash below describe the earlier version.
 
 The clean revised manuscript compiled to 36 pages after the final expansion of Section 2.4. This note records page locations for cross-checking the response letter and the current table and figure references. It does not redistribute the manuscript PDF.
 
@@ -17,6 +19,6 @@ The clean revised manuscript compiled to 36 pages after the final expansion of S
 | Discussion and conclusions | 30–32 |
 | Data availability, Table A1, references | 33–36; Data Availability on 33, Table A1 on 34 |
 
-The clean manuscript bibliography is the same file as `supplementary/manuscript_references.bib` in this repository. The 62 cited entries have no uncited or missing items. Its SHA256 is `e86eec67ab9fb22baa122e789ea17e6522a5da37af08b1d60cbf0a7bbb3e3302`. The marked manuscript retains the deleted 1997 Taillard entry solely to typeset the corresponding red-struck citation in the removed text.
+At the time of this major-revision note, the clean manuscript bibliography matched `supplementary/manuscript_references.bib`. The file at that path has since been updated for Round 2. The 62 cited entries have no uncited or missing items. Its SHA256 is `e86eec67ab9fb22baa122e789ea17e6522a5da37af08b1d60cbf0a7bbb3e3302`. The marked manuscript retains the deleted 1997 Taillard entry solely to typeset the corresponding red-struck citation in the removed text.
 
-This page map reflects the current 36-page clean PDF. It is a navigation aid; cite section and table identifiers together with page numbers in the response letter.
+This page map reflects the first-round 36-page clean PDF. It is a navigation aid; cite section and table identifiers together with page numbers in the response letter.

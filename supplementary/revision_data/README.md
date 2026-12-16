@@ -4,6 +4,10 @@ This directory contains the revision-only scripts and result records. The solver
 
 The code snapshot is frozen by `revision_code_manifest.json`, which records SHA256 hashes of the original solver Python files, revision Python scripts, and dependency lock. The manifest describes the source snapshot as it was prepared locally; The public revision snapshot is GitHub tag revision-20261213, commit ef02db731614fc62994d45e387a0703b6d6f284f, at https://github.com/swx441/epsilon-protected-open-routing/tree/revision-20261213. Documentation was updated for the revision while the original solver Python files were retained.
 
+## Second-round documentation synchronization
+
+The current manuscript title is *Open Vehicle Routing with Urgency-Weighted Service Latency and Tolerance-Constrained Route Selection*. The accompanying `../S1_merged.tex` and PDF use this title. The current bibliography and manuscript page map are `../manuscript_references.bib` and `../manuscript_layout_round2.md`. This documentation update leaves the frozen source manifest, solver and analysis scripts, and recorded results unchanged. The submission ZIP separately records an output-path-only adjustment to `code/make_fig7_amazon.py`; that packaging adjustment is not applied to this frozen repository snapshot.
+
 ## Recorded results
 
 - `urgent_group/` contains the 480-route re-evaluation of both urgency groups, paired differences, summary, and input hashes.
